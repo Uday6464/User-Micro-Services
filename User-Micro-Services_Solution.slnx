@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="User-Micro-Services_Api/User-Micro-Services_Api.csproj" />
+  <Project Path="User-Micro-Services_Domain/User-Micro-Services_Domain.csproj" />
+  <Project Path="User-Micro-Services_Infrastracture/User-Micro-Services_Infrastracture.csproj" />
+</Solution>
