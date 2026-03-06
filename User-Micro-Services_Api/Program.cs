@@ -80,6 +80,13 @@ builder.Services.AddControllers().AddFluentValidation(op =>
 //Add In-Memory caching
 builder.Services.AddMemoryCache();
 
+//Add redis caching
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration = builder.Configuration.GetConnectionString("Redis");
+    options.InstanceName = "UserMicroServices:";
+});
+
 var app = builder.Build();
 //app.MapGet("/", () => "Hello World!");
 

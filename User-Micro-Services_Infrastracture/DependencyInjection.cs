@@ -17,14 +17,17 @@ namespace Users_Servives_Infrastracture
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
             // Register your infrastructure services here
-            // For example:
-
+            // connection string
             services.AddDbContext<UserDBContext>(options => options.UseSqlServer(configuration.GetConnectionString("Myconnection")));
             //services = services.AddDbContext<DBContext>(options => options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
-             services.AddScoped<IUser, UserRepo>();
+
+            // Register repositories and other services
+            services.AddScoped<IUser, UserRepo>();
              services.AddScoped<IAuthentication, AuthenticationRepository>();
              services.AddScoped<ICacheServices, CacheServices>();
              services.AddScoped<JwtServices>();
+
+
             return services;
         }
     }

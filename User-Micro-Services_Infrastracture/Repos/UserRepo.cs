@@ -144,7 +144,7 @@ namespace Users_Servives_Infrastracture.Repos
 
         }
 
-        public async Task<IList<Users>> GetUsersAsync()
+        public async Task<IList<Users>?> GetUsersAsync()
         {
            // var res = await _db.users.ToListAsync();
 
