@@ -15,7 +15,7 @@ namespace User_Services_Domin.Interface
 
         Task<Users> GetUserByIdAsync(Guid id);
 
-        Task<AddUserDTO> AddUser(AddUserDTO usr);
+        Task<Users> AddUser(Users usr);
 
         Task<Users> updateUser(Guid id, Users usr);
 
