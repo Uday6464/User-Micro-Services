@@ -1,0 +1,37 @@
+services:
+  user-micro-services_api:
+    image: ${DOCKER_REGISTRY-}usermicroservicesapi
+    container_name: user-micro-service-api
+    build:
+      context: .
+      dockerfile: User-Micro-Services_Api/Dockerfile
+    ports:
+     - "5000:8080"
+    depends_on:
+     - sqlserver
+     - redis
+    environment:
+      - DB_Host=sqlserver
+      - DB_Name=U_DB
+      - DB_User=sa
+      - DB_Pwd=Ud@y2027
+
+  sqlserver:
+   image: mcr.microsoft.com/mssql/server:2022-latest
+   container_name: user-micro-service-sqlserver
+   ports:
+    - "1433:1433"
+   environment:
+    - ACCEPT_EULA=Y
+    - SA_PASSWORD=Ud@y2027
+    
+   volumes:
+       - sqlserver-data:/var/opt/mssql
+
+  redis:
+   image: redis:7
+   container_name: user-micro-service-redis
+   ports:
+    - "6379:6379" 
+volumes:
+  sqlserver-data:

@@ -30,24 +30,24 @@ namespace Users_Servives_Infrastracture.Repos
             return Task.CompletedTask;
         }
 
-        public Task<List<Users?>> GetUsersAsync(string cachekey)
+        public Task<IList<Users?>> GetUsersAsync(string cachekey)
         {
 
             if (cachekey != null)
             {
                 //in memory cache
-                //if (_cache.TryGetValue(cachekey, out List<Users?> users))
-                //{
-                //    return Task.FromResult(users);
-                //}
+                if (_cache.TryGetValue(cachekey, out IList<Users?> users))
+                {
+                    return Task.FromResult(users);
+                }
 
-                //Redis cache
-                if(_distributedCache.GetString(cachekey) != null)
+              //  Redis cache
+                if (_distributedCache.GetStringAsync(cachekey) != null)
                 {
                     var usersList = _distributedCache.GetString(cachekey);
-                    if(usersList != null)
+                    if (usersList != null)
                     {
-                        var UList = System.Text.Json.JsonSerializer.Deserialize<List<Users?>>(usersList);
+                        var UList = System.Text.Json.JsonSerializer.Deserialize<IList<Users>>(usersList);
                         return Task.FromResult(UList);
                     }
                 }
@@ -60,18 +60,18 @@ namespace Users_Servives_Infrastracture.Repos
                 //});
 
             }
-            return Task.FromResult(new List<Users?>());
+            return Task.FromResult<IList<Users?>>(null);
         }
 
-        public Task SetUsersListAsync(string cachekey, List<Users>? users, TimeSpan memoryspan)
+        public Task SetUsersListAsync(string cachekey, IList<Users>? users, TimeSpan memoryspan)
         {
            if(cachekey != null)
             {
                 //In Memory cache
-                //_cache.Set(cachekey, users, new MemoryCacheEntryOptions
-                //{
-                //    AbsoluteExpirationRelativeToNow = memoryspan
-                //});
+                _cache.Set(cachekey, users, new MemoryCacheEntryOptions
+                {
+                    AbsoluteExpirationRelativeToNow = memoryspan
+                });
 
                 //Redis cache
                 var usersList = System.Text.Json.JsonSerializer.Serialize(users);
@@ -83,5 +83,7 @@ namespace Users_Servives_Infrastracture.Repos
             return Task.CompletedTask;
 
         }
+
+       
     }
 }

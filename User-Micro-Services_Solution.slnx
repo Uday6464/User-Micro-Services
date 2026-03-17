@@ -1,5 +1,10 @@
 <Solution>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
   <Project Path="User-Micro-Services_Api/User-Micro-Services_Api.csproj" />
+  <Project Path="User-Micro-Services_Application/User-Micro-Services_Application.csproj" Id="785facff-afee-4d65-a22e-ee9116c28870" />
   <Project Path="User-Micro-Services_Domain/User-Micro-Services_Domain.csproj" />
   <Project Path="User-Micro-Services_Infrastracture/User-Micro-Services_Infrastracture.csproj" />
+  <Project Path="User-Micro-Services_Tests/User-Micro-Services_Tests.csproj" Id="cfc1a96e-6608-4b82-b922-8d049b03a890" />
 </Solution>

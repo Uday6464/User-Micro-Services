@@ -13,6 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\User-Micro-Services_Application\User-Micro-Services_Application.csproj" />
     <ProjectReference Include="..\User-Micro-Services_Domain\User-Micro-Services_Domain.csproj" />
   </ItemGroup>
 
